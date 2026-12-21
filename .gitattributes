@@ -1,0 +1,5 @@
+# Exclude shipped bundles from GitHub's language breakdown.
+# ui.html includes the embedded WebAssembly engine and its loader.
+/ui.html linguist-generated
+# code.js is compiled from code.ts.
+/code.js linguist-generated
