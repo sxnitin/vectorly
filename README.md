@@ -9,12 +9,13 @@ Select an image on the canvas or upload a file. Compare the trace with the origi
 ## Try it in Figma
 
 1. Download or clone this repository and open a design file in **Figma Desktop**.
-2. Choose **Plugins → Development → Import plugin from manifest** and select [`manifest.json`](manifest.json).
-3. Run **Vectorly Image to SVG** from **Plugins → Development**.
-4. Select a layer with an image fill, or upload an image in the plugin.
-5. Use **Original**, **Compare**, and **Vector** to inspect the trace. Choose **Insert vector** or **Download SVG**.
+2. Run `npm install` and `npm run bundle` from the project directory.
+3. In **Plugins**, open **Development** and choose **Import plugin from manifest**. Select [`manifest.json`](manifest.json).
+4. Run **Vectorly Image to SVG** from the **Development** menu.
+5. Select a layer with an image fill, or upload an image in the plugin.
+6. Use **Original**, **Compare**, and **Vector** to inspect the trace. Choose **Insert vector** or **Download SVG**.
 
-The repository includes a runnable build. You can also open [`ui.html`](ui.html) in a browser to preview tracing and export SVGs.
+The bundle command builds `dist/ui.html`, a self-contained plugin interface. Open that generated file in a browser to preview tracing and export SVGs.
 
 ## Presets
 
@@ -52,8 +53,10 @@ Vectorly also checks for simple geometry such as rectangles, ellipses, rings, an
 | [`manifest.json`](manifest.json) | Figma entry points and network permissions. |
 | [`code.ts`](code.ts) | TypeScript integration with Figma. Reads the selected image and inserts vector, shape, and text layers. |
 | [`code.js`](code.js) | Compiled Figma plugin entry point. |
-| [`ui.html`](ui.html) | Plugin interface, Canvas pixel processing, preset routing, and the bundled VTracer WebAssembly engine. A local contour fitter is available as a fallback. |
-| [`bundle.cjs`](bundle.cjs) | Refreshes the embedded WebAssembly engine and loader. |
+| [`ui.html`](ui.html) | HTML and CSS template for the plugin interface. |
+| [`ui.js`](ui.js) | Canvas pixel processing, controls, and the SVG preview and export workflow. |
+| [`tracer.js`](tracer.js) | Preset routing, local contour fitting, and integration with VTracer. |
+| [`bundle.cjs`](bundle.cjs) | Builds the single-file runtime with the embedded VTracer WebAssembly engine. |
 | [`test-engines.cjs`](test-engines.cjs) | Exercises tracing and checks the resulting SVGs and Figma layer structure. |
 
 ## Build and test

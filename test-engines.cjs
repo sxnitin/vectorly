@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const { Canvas } = require('@napi-rs/canvas');
 const { Resvg } = require('@resvg/resvg-js');
 global.OffscreenCanvas = Canvas;
-const html = fs.readFileSync('ui.html','utf8');
+const html = fs.readFileSync('dist/ui.html','utf8');
 for (const script of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)) new Function(script[1]);
 new Function(html.split('<script id="tracer">')[1].split('</script>')[0])();
 const ctx = new Canvas(400,240).getContext('2d');

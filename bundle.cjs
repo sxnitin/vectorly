@@ -5,9 +5,7 @@ if (require(path.join(pkg, 'package.json')).version !== '1.0.0') throw Error('Un
 const binary = fs.readFileSync(path.join(pkg, 'pkg/vtracer_wasm_bg.wasm')).toString('base64');
 const glue = fs.readFileSync(path.join(pkg, 'pkg/vtracer_wasm.js'),'utf8').split('const wasmPath =')[0]
   .replace(/^exports\..*$/gm, '');
-const source = fs.readFileSync('ui.html','utf8');
-const section = /\/\* vtracer:start \*\/[\s\S]*?\/\* vtracer:end \*\//;
-if (!section.test(source) || glue.includes('</script')) throw Error('Invalid tracer template');
+if (glue.includes('</script')) throw Error('Invalid tracer template');
 const bundled = `/* vtracer:start */
 // @visioncortex/vtracer 1.0.0, Apache-2.0. Adapted for offline use by bundle.cjs.
 function createVTracer() {
@@ -18,4 +16,19 @@ wasm.__wbindgen_start();
 return vectorize_rgba;
 }
 /* vtracer:end */`;
-fs.writeFileSync('ui.html', source.replace(section, () => bundled));
+const template = fs.readFileSync('ui.html', 'utf8');
+const tracer = fs.readFileSync('tracer.js', 'utf8');
+const ui = fs.readFileSync('ui.js', 'utf8');
+
+if (!tracer.includes('/* VECTORLY_WASM */') ||
+    !template.includes('<!-- VECTORLY_TRACER -->') ||
+    !template.includes('<!-- VECTORLY_UI -->')) {
+  throw Error('Missing plugin bundle placeholder');
+}
+
+const html = template
+  .replace('<!-- VECTORLY_TRACER -->', () => tracer.replace('/* VECTORLY_WASM */', () => bundled))
+  .replace('<!-- VECTORLY_UI -->', () => ui);
+
+fs.mkdirSync('dist', { recursive: true });
+fs.writeFileSync('dist/ui.html', html);
