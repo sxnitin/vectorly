@@ -69,3 +69,8 @@ npm test
 ```
 
 Font recognition tests can depend on fonts installed locally. See [third-party notices](THIRD-PARTY-NOTICES.txt) for bundled dependencies and their licenses.
+
+## Sample data
+
+- [example-insert.ts](example-insert.ts) shows a synthetic Figma insertion message with an SVG path, a native shape, and editable text.
+- [example-trace.cjs](example-trace.cjs) runs the bundled engine on a synthetic image with four presets. After bundling, run it with `node example-trace.cjs`.
